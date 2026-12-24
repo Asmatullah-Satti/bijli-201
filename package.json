@@ -1,0 +1,8 @@
+{
+  "name": "bijli-201",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "11.1.0"
+  }
+}
