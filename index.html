@@ -283,7 +283,7 @@ async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,1280/Ma
 $('photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('pmsg').textContent=t('wait');
   try{const j=await gemini({mode:'meter',image:await shrink(f)});if(!j.reading)throw Error(t('blur'));S.cur=String(j.reading);S.demo=false;draw();$('pmsg').textContent=L(`Gemini ne ${j.reading} parha. Meter se mila kar dekh lein.`,`جیمنائی نے ${j.reading} پڑھا۔ میٹر سے ملا کر دیکھ لیں۔`)}catch(x){$('pmsg').textContent=x.message}};
 $('askb').onclick=async()=>{const q=$('q').value.trim();if(!q){$('q').focus();return}$('askb').disabled=true;$('ga').textContent=t('wait');
-  try{$('ga').textContent=(await gemini({mode:'ask',lang:S.lang?'ur':'roman',question:q.slice(0,500),context:{used:R.used,daysLeft:R.left,dailyUnits:+R.rate.toFixed(2),forecast:R.fc,limit:R.goal,protectedRate:S.prot,plannedForecast:R.pf,appliances:APPS.filter(a=>S.h[a[0]]).map(a=>({name:a[1][0],watt:a[2],hours:S.h[a[0]],planHours:+R.plan[a[0]].toFixed(2)}))}})).text}catch(x){$('ga').textContent=x.message}
+  try{$('ga').textContent=(await gemini({mode:'ask',lang:S.lang?'ur':'roman',question:q.slice(0,500),context:{used:R.used,daysLeft:R.left,dailyUnits:+R.rate.toFixed(2),forecast:R.fc,limit:R.goal,protectedRate:S.prot,plannedForecast:R.pf,appliances:APPS.filter(a=>S.h[a[0]]).map(a=>({name:a[1][0],watt:a[2],minutesPerDayNow:Math.round(S.h[a[0]]*60),minutesPerDayInPlan:Math.round(R.plan[a[0]]*60)}))}})).text}catch(x){$('ga').textContent=x.message}
   $('askb').disabled=false};
 
 const boot=d=>{if(valid(d?.S))S={...fresh(),...d.S};if(calc().err&&S.step===3)S.step=1;draw();if(d?.q)$('q').value=d.q};
