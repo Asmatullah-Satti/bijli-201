@@ -19,8 +19,9 @@ Three steps: enter the meter reading, tap the appliances in the home, get the an
 - Automatic plan with exact minutes per appliance; tap "Ye nahi ho sakta" and it finds another way
 - Load-shedding hours set by the user, with chores fitted into the hours that have power
 - Plan written as a message to copy or send on WhatsApp
-- Email warning with the plan and a calendar reminder when a new reading shows the limit will be crossed
-- Gemini reads the meter from a photo and answers questions in either script
+- Email warning (shown only when Gmail is set up on the server) with the plan and a calendar reminder when a new reading shows the limit will be crossed
+- Older reading: if the last reading is over 30 days old, the app shows the monthly average and a plan for the next month
+- Gemini reads the meter from a camera or gallery photo, and answers questions in either script using the home's own readings
 
 ## How the plan works
 

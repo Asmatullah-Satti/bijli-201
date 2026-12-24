@@ -40,12 +40,12 @@ button,.btn{min-height:48px;padding:8px 20px;border:2px solid var(--line);border
 .disc::after{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:#c8201a;animation:spin 5s linear infinite}@keyframes spin{from{left:-10%}to{left:105%}}
 #err{background:#c8201a;color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:700;font-size:17px}.meter input.bad{border-color:#c8201a!important;outline:3px solid #c8201a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:14px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn [aria-pressed=true]{background:#17140c;color:#fff}
-#photo{position:absolute;width:1px;height:1px;opacity:0}#photo:focus-visible+label{outline:3px solid #c8201a}
+#photo,#pick{position:absolute;width:1px;height:1px;opacity:0}#photo:focus-visible+label,#pick:focus-visible+label{outline:3px solid #c8201a}
 </style>
 <section id="p1" class="sunny"><div class="band"><div class="in two">
  <div><h1 data-t="h1"></h1><p data-t="p1" style="margin-top:12px"></p><div class="row" style="margin-top:20px"><button class="main go" data-go="2" data-t="next"></button><button id="clear" data-t="clear"></button></div></div>
  <div class="meter"><p id="err" role="alert" hidden></p><label for="cur" data-t="cur"></label><input id="cur" inputmode="numeric" autocomplete="off"><div class="disc"></div>
-  <div class="row"><input id="photo" type="file" accept="image/*" capture="environment"><label for="photo" class="btn main" data-t="photo"></label></div><small id="pmsg" role="status"></small>
+  <div class="row"><input id="photo" type="file" accept="image/*" capture="environment"><label for="photo" class="btn main" data-t="photo"></label><input id="pick" type="file" accept="image/*"><label for="pick" class="btn" data-t="pick"></label></div><small id="pmsg" role="status"></small>
   <div class="grid"><div><label for="prev" data-t="prev"></label><input id="prev" inputmode="numeric"></div><div><label for="date" data-t="date"></label><input id="date" type="date"></div></div>
   <div class="q" data-t="protq"></div><div class="yn" style="margin-bottom:12px"><button id="py" data-t="yes"></button><button id="pn" data-t="no"></button></div>
   <label for="kw" data-t="kw"></label><select id="kw"></select></div>
@@ -77,7 +77,7 @@ button,.btn{min-height:48px;padding:8px 20px;border:2px solid var(--line);border
 <section id="p3" hidden>
  <div id="ans"><div class="band"><div class="in"><div class="state" id="state"></div><h1 id="head"></h1><p id="sub" style="margin-top:10px"></p><div class="bar" id="bar"></div><div class="row"><button id="say" data-t="say"></button><a class="btn" id="wa" target="_blank" rel="noopener" data-t="wa"></a><button id="copy" data-t="copy"></button></div><small id="saymsg" role="status" style="margin-top:8px"></small></div></div></div>
  <div class="band"><div class="in"><h1 id="jh"></h1><div id="jobs"></div><button id="reset" data-t="reset" style="margin-top:14px" hidden></button><div class="save" id="save"></div>
-  <form class="mail" id="mail" novalidate><h2 data-t="mh"></h2><label for="email" data-t="ml"></label><div class="row"><input id="email" type="email" autocomplete="email" placeholder="naam@gmail.com"><button class="main" data-t="mb"></button><button type="button" id="moff" data-t="moff"></button></div><p id="mm" role="status"></p></form></div></div>
+  <form class="mail" id="mail" novalidate hidden><h2 data-t="mh"></h2><label for="email" data-t="ml"></label><div class="row"><input id="email" type="email" autocomplete="email" placeholder="naam@gmail.com"><button class="main" data-t="mb"></button><button type="button" id="moff" data-t="moff"></button></div><p id="mm" role="status"></p></form></div></div>
 
 <style>
 details{border-top:2px solid var(--line)}summary{min-height:60px;padding:14px 0;cursor:pointer;font-weight:700;font-size:19px}details>div{padding-bottom:28px}
@@ -92,7 +92,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}td,th{t
  <div class="band" style="padding-top:0"><div class="in">
   <details id="d1"><summary id="lh"></summary><div><p data-t="lp"></p><div class="day" id="day"></div><div class="when" id="when"></div></div></details>
   <details id="d2"><summary data-t="why"></summary><div><svg id="chart" role="img" aria-label="Bill by units"></svg><label for="u" data-t="slide"></label><input id="u" type="range" min="50" max="400" value="201"><output class="big" id="uo" for="u" style="font-size:30px;display:block"></output></div></details>
-  <details id="d3"><summary data-t="ask"></summary><div><textarea id="q" data-a="ask"></textarea><button class="main" id="askb" data-t="askb"></button><p id="ga" role="status"></p></div></details>
+  <details id="d3"><summary data-t="ask"></summary><div><p id="know" style="margin-bottom:10px"></p><div class="row" id="chips" style="margin-bottom:10px"></div><textarea id="q" data-a="ask"></textarea><button class="main" id="askb" data-t="askb"></button><p id="ga" role="status"></p></div></details>
   <details id="d4"><summary data-t="src"></summary><div><p data-t="srcp"></p><p><a style="color:inherit" href="https://pakera.pk/k-electric-per-unit-price-2026-slab-rates-karachi/">pakera.pk</a></p><table><thead><tr><th>Units</th><th>Rs / unit</th><th>Fixed, Rs / kW</th></tr></thead><tbody id="rates"></tbody></table></div></details>
  </div></div>
 </section>
@@ -123,7 +123,7 @@ const ICON=Object.fromEntries(APPS.map(a=>[a[0],`<svg viewBox="0 0 24 24" aria-h
 const T={
 s1:['Meter','میٹر'],s2:['Ghar','گھر'],s3:['Jawab','جواب'],next:['Aagay','آگے'],back:['Peechay','پیچھے'],clear:['Khali karo','خالی کریں'],see:['Jawab dekho','جواب دیکھیں'],yes:['Haan','ہاں'],no:['Nahi','نہیں'],
 h1:['Apne meter ka number likhein','اپنے میٹر کا نمبر لکھیں'],p1:['Bill anay se pehle pata chalega ke 200 units paar honge ya nahi, aur kaise bachna hai.','بل آنے سے پہلے پتا چلے گا کہ 200 یونٹ پار ہوں گے یا نہیں، اور کیسے بچنا ہے۔'],
-cur:['Aaj meter par kya likha hai?','آج میٹر پر کیا لکھا ہے؟'],photo:['Photo se parho','تصویر سے پڑھیں'],prev:['Pichle bill ki reading','پچھلے بل کی ریڈنگ'],date:['Us reading ki tareekh','اس ریڈنگ کی تاریخ'],protq:['Bill par "Protected" likha hai?','بل پر "Protected" لکھا ہے؟'],kw:['Sanctioned load (bill par likha hai)','منظور شدہ لوڈ (بل پر لکھا ہے)'],
+cur:['Aaj meter par kya likha hai?','آج میٹر پر کیا لکھا ہے؟'],photo:['Photo khencho','تصویر کھینچیں'],pick:['Gallery se chuno','گیلری سے چنیں'],prev:['Pichle bill ki reading','پچھلے بل کی ریڈنگ'],date:['Us reading ki tareekh','اس ریڈنگ کی تاریخ'],protq:['Bill par "Protected" likha hai?','بل پر "Protected" لکھا ہے؟'],kw:['Sanctioned load (bill par likha hai)','منظور شدہ لوڈ (بل پر لکھا ہے)'],
 demo:['Ye namoona ghar hai. Apna number likhein.','یہ نمونہ گھر ہے۔ اپنا نمبر لکھیں۔'],mine:['Aap ka data sirf isi phone par rehta hai.','آپ کا ڈیٹا صرف اسی فون پر رہتا ہے۔'],
 h2:['Ghar mein kya chalta hai?','گھر میں کیا چلتا ہے؟'],p2:['Jo cheez chalti hai us par tap karein. Rozana ke ghante + aur − se theek karein.','جو چیز چلتی ہے اس پر ٹیپ کریں۔ روزانہ کے گھنٹے + اور − سے ٹھیک کریں۔'],
 say:['Suno','سنیں'],wa:['WhatsApp par bhejo','واٹس ایپ پر بھیجیں'],copy:['Copy karo','کاپی کریں'],copied:['Copy ho gaya','کاپی ہو گیا'],novoice:['Is phone ya browser mein Urdu awaz nahi hai.','اس فون یا براؤزر میں اردو آواز نہیں ہے۔'],reset:['Sab kaam wapas lao','سب کام واپس لائیں'],cant:['Ye nahi ho sakta','یہ نہیں ہو سکتا'],
@@ -132,7 +132,7 @@ why:['201 units par bill kyun uchhalta hai?','201 یونٹ پر بل کیوں ا
 srcp:['NEPRA ke residential rates, February 2026 se. Fuel (Rs 2.86) aur quarterly (Rs 1.1948) charge December 2026 se February 2027 ka hai, aur 1.5% duty shamil hai. GST, income tax aur TV fee shamil nahi, is liye asal bill zyada hoga. Mahina 30 din ka mana hai aur appliance ke watt andaze hain. Lifeline aur Time of Use meter shamil nahi.','نیپرا کے گھریلو ریٹ، فروری 2026 سے۔ فیول (2.86 روپے) اور سہ ماہی (1.1948 روپے) چارج دسمبر 2026 سے فروری 2027 کا ہے، اور 1.5 فیصد ڈیوٹی شامل ہے۔ جی ایس ٹی، انکم ٹیکس اور ٹی وی فیس شامل نہیں، اس لیے اصل بل زیادہ ہوگا۔ مہینہ 30 دن کا مانا ہے اور چیزوں کے واٹ اندازے ہیں۔ لائف لائن اور ٹائم آف یوز میٹر شامل نہیں۔'],
 mh:['Khatre par email chahiye?','خطرے پر ای میل چاہیے؟'],ml:['Jab bhi nayi reading se khatra nikle, plan aur reminder email par aa jayega.','جب بھی نئی ریڈنگ سے خطرہ نکلے، پلان اور یاد دہانی ای میل پر آ جائے گی۔'],mb:['Alert lagao','الرٹ لگائیں'],moff:['Alert band karo','الرٹ بند کریں'],mbad:['Email theek se likhein.','ای میل ٹھیک سے لکھیں۔'],mon:['Alert lag gaya. Abhi khatra nahi, is liye email nahi bheji.','الرٹ لگ گیا۔ ابھی خطرہ نہیں، اس لیے ای میل نہیں بھیجی۔'],msend:['Email ja rahi hai...','ای میل جا رہی ہے...'],mok:['Email bhej di. Inbox aur Spam dono dekhein.','ای میل بھیج دی۔ ان باکس اور سپیم دونوں دیکھیں۔'],mno:['Email yahan judi hui nahi hai. Vercel par deploy karke Gmail lagayein.','ای میل یہاں جڑی ہوئی نہیں ہے۔ Vercel پر ڈیپلائے کر کے Gmail لگائیں۔'],
 ecur:['Aaj ke meter ka number likhein.','آج کے میٹر کا نمبر لکھیں۔'],eprev:['Pichle bill ki reading likhein. Ye bill par likhi hoti hai.','پچھلے بل کی ریڈنگ لکھیں۔ یہ بل پر لکھی ہوتی ہے۔'],edate:['Pichli reading ki tareekh chunein.','پچھلی ریڈنگ کی تاریخ چنیں۔'],
-e2:['Pichle bill ki reading aaj ke number se zyada hai. Dono dobara dekhein.','پچھلے بل کی ریڈنگ آج کے نمبر سے زیادہ ہے۔ دونوں دوبارہ دیکھیں۔'],e3:['Pichli reading ki tareekh aaj se pehle ki honi chahiye.','پچھلی ریڈنگ کی تاریخ آج سے پہلے کی ہونی چاہیے۔'],e4:['Ye tareekh 30 din se purani hai. Naye bill wali reading aur tareekh likhein.','یہ تاریخ 30 دن سے پرانی ہے۔ نئے بل والی ریڈنگ اور تاریخ لکھیں۔'],e5:['Units bohat zyada aa rahe hain. Pichle bill ki reading bhi apne hi bill se likhein.','یونٹ بہت زیادہ آ رہے ہیں۔ پچھلے بل کی ریڈنگ بھی اپنے ہی بل سے لکھیں۔'],
+e2:['Pichle bill ki reading aaj ke number se zyada hai. Dono dobara dekhein.','پچھلے بل کی ریڈنگ آج کے نمبر سے زیادہ ہے۔ دونوں دوبارہ دیکھیں۔'],e3:['Pichli reading ki tareekh aaj se pehle ki honi chahiye.','پچھلی ریڈنگ کی تاریخ آج سے پہلے کی ہونی چاہیے۔'],e5:['Units bohat zyada aa rahe hain. Pichle bill ki reading bhi apne hi bill se likhein.','یونٹ بہت زیادہ آ رہے ہیں۔ پچھلے بل کی ریڈنگ بھی اپنے ہی بل سے لکھیں۔'],
 gs:['Mehfooz','محفوظ'],ys:['Khayal karein','خیال کریں'],rs:['Khatra','خطرہ'],
 wait:['Soch raha hai...','سوچ رہا ہے...'],off:['Gemini yahan juda hua nahi hai. Vercel par deploy karke GEMINI_API_KEY lagayein.','جیمنائی یہاں جڑا ہوا نہیں ہے۔ Vercel پر ڈیپلائے کر کے GEMINI_API_KEY لگائیں۔'],blur:['Number saaf nahi dikha. Qareeb se photo lein ya khud likhein.','نمبر صاف نہیں دکھا۔ قریب سے تصویر لیں یا خود لکھیں۔']};
 const MON=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
@@ -160,10 +160,12 @@ function bill(u,p=S.prot,kw=S.kw){
 function calc(){
   const cur=parseFloat(S.cur),prev=parseFloat(S.prev),[y,m,d]=(S.date||'').split('-').map(Number);
   if(!(cur>=0))return{err:'ecur',at:'cur'};if(!(prev>=0))return{err:'eprev',at:'prev'};if(!y)return{err:'edate',at:'date'};
-  if(cur<prev)return{err:'e2',at:'prev'};if(cur-prev>3000)return{err:'e5',at:'prev'};
+  if(cur<prev)return{err:'e2',at:'prev'};
   const start=new Date(y,m-1,d),el=Math.round((today()-start)/864e5);
-  if(el<1)return{err:'e3',at:'date'};if(el>=CYCLE)return{err:'e4',at:'date'};
-  const used=cur-prev,left=CYCLE-el,rate=used/el,raw=used+rate*left,fc=Math.round(raw),passed=S.prot&&used>200;
+  if(el<1)return{err:'e3',at:'date'};
+  /* 30 din se purani reading: mahine ka ausat nikalo aur agle poore mahine ka plan banao */
+  const old=el>=CYCLE,total=cur-prev,rate=total/el;if(rate*CYCLE>3000)return{err:'e5',at:'prev'};
+  const used=old?0:total,left=old?CYCLE:CYCLE-el,raw=used+rate*left,fc=Math.round(raw),passed=S.prot&&used>200;
   let goal=S.prot&&!passed?200:null;
   if(!goal&&fc>100){goal=Math.min(700,Math.ceil(fc/100)*100-100);if(goal<used)goal=null}
   const est=APPS.reduce((n,a)=>n+a[2]*S.h[a[0]]/1000,0),k=est>rate&&est?rate/est:1;
@@ -180,11 +182,12 @@ function calc(){
     const st=Math.min(1/12,plan[best.id]-best.min);plan[best.id]-=st;got+=st*best.w/1000*k;
   }
   const pf=Math.round(used+(rate-got)*left);
-  return{used,left,rate,fc,goal,over,passed,got,plan,pf,jobs:use.map(p=>p.id).filter(i=>S.h[i]-plan[i]>.01),ok:over&&pf<=goal,cross:over?add(start,Math.ceil((goal+.01)/rate)):null,end:add(start,CYCLE)};
+  return{old,total,el,used,left,rate,fc,goal,over,passed,got,plan,pf,jobs:use.map(p=>p.id).filter(i=>S.h[i]-plan[i]>.01),ok:over&&pf<=goal,cross:over&&!old?add(start,Math.ceil((goal+.01)/rate)):null,end:add(start,CYCLE)};
 }
 const level=()=>R.passed||(R.over&&S.prot)?'r':R.over||(R.goal&&R.fc>R.goal*.9)?'y':'g';
 function lines(l){ /* jawab ke jumlay, dono zabanon mein: screen aur awaz ek hi jagah se */
   const now=rs(bill(R.fc),l);
+  if(R.old)return[L(`Aap ka ausat ${R.fc} units mahina raha`,`آپ کا اوسط ${R.fc} یونٹ مہینہ رہا`,l),L(`Pichle ${R.el} din mein ${R.total} units chale. Aise mahine ka bill aaj ke rates par andazan ${now} hai. Ye ausat hai, kisi ek mahine mein is se zyada bhi ho sakta hai. Is mahine ka jawab chahiye to naye bill ki reading aur tareekh likhein.`,`پچھلے ${R.el} دن میں ${R.total} یونٹ چلے۔ ایسے مہینے کا بل آج کے ریٹ پر اندازاً ${now} ہے۔ یہ اوسط ہے، کسی ایک مہینے میں اس سے زیادہ بھی ہو سکتا ہے۔ اس مہینے کا جواب چاہیے تو نئے بل کی ریڈنگ اور تاریخ لکھیں۔`,l)];
   if(R.passed)return[L('Is mahine 200 units paar ho chuke hain','اس مہینے 200 یونٹ پار ہو چکے ہیں',l),L(`Isi raftar se ${R.fc} units aur bill ${now} hoga. Ab bhi kam karne se paise bachenge.`,`اسی رفتار سے ${R.fc} یونٹ اور بل ${now} ہوگا۔ اب بھی کم کرنے سے پیسے بچیں گے۔`,l)];
   if(R.over&&S.prot)return[L(`${nice(R.cross,l)} ko aap 200 units paar kar jayenge`,`${nice(R.cross,l)} کو آپ 200 یونٹ پار کر جائیں گے`,l),L(`Isi raftar se ${R.fc} units aur bill ${now} hoga. Agle 6 mahine sasta rate bhi jayega.`,`اسی رفتار سے ${R.fc} یونٹ اور بل ${now} ہوگا۔ اگلے 6 مہینے سستا ریٹ بھی جائے گا۔`,l)];
   if(R.over)return[L(`${R.goal} units se neeche aa kar paise bachayein`,`${R.goal} یونٹ سے نیچے آ کر پیسے بچائیں`,l),L(`Isi raftar se ${R.fc} units aur bill ${now} hoga.`,`اسی رفتار سے ${R.fc} یونٹ اور بل ${now} ہوگا۔`,l)];
@@ -194,22 +197,25 @@ const jobText=(i,l)=>L(`${name(i,l)}: ${hrs(S.h[i],l)} ke bajaye ${hrs(R.plan[i]
 const saved=()=>bill(R.fc)-bill(R.pf);
 function speech(l){const a=lines(l);return a[0]+(l?'۔ ':'. ')+a[1]+(R.jobs.length?L(' Rozana ye karein. ',' روزانہ یہ کریں۔ ',l)+R.jobs.map(i=>jobText(i,l)).join(l?'۔ ':'. ')+(l?'۔':'.')+(R.ok?L(` Bachat ${rs(saved(),l)}.`,` بچت ${rs(saved(),l)}۔`,l):''):'')}
 function message(){const a=lines(S.lang);let m='*Bijli 201*\n'+a[0]+'\n'+a[1];
-  if(R.jobs.length)m+='\n\n'+L(`${nice(R.end)} tak rozana:`,`${nice(R.end)} تک روزانہ:`)+'\n'+R.jobs.map(i=>'- '+jobText(i)).join('\n')+(R.ok?'\n\n'+L('Bachat: ','بچت: ')+rs(saved()):'');
+  if(R.jobs.length)m+='\n\n'+(R.old?L('Agle mahine rozana:','اگلے مہینے روزانہ:'):L(`${nice(R.end)} tak rozana:`,`${nice(R.end)} تک روزانہ:`))+'\n'+R.jobs.map(i=>'- '+jobText(i)).join('\n')+(R.ok?'\n\n'+L('Bachat: ','بچت: ')+rs(saved()):'');
   if(J[0]&&J[0][1]!=null)m+='\n\n'+L(`Motor ${clock(J[0][1])} par chalayein.`,`موٹر ${clock(J[0][1])} پر چلائیں۔`);return m}
 
 function answer(){
   if(R.err)return;
   const v=level(),a=lines(S.lang);$('ans').className=v;$('state').textContent=t(v+'s');$('head').textContent=a[0];$('sub').textContent=a[1];
   const lim=R.goal||200,mx=Math.max(lim,R.fc)*1.15,pc=u=>Math.min(100,u/mx*100),lab=(u,s,y)=>`<span style="left:${Math.min(86,Math.max(12,pc(u)))}%;${y}">${s}</span>`;
-  $('bar').innerHTML=`<i style="width:${pc(R.fc)}%;opacity:.45"></i><i style="width:${pc(R.used)}%"></i><b class="lim" style="position:absolute;left:${pc(lim)}%"></b>`+lab(R.used,L('Ab tak ','اب تک ')+R.used,'bottom:-30px')+lab(lim,L('Hadd ','حد ')+lim,'top:-36px')+(Math.abs(pc(R.fc)-pc(R.used))>26?lab(R.fc,L('Andaza ','اندازہ ')+R.fc,'bottom:-30px'):'');
-  $('jh').textContent=!R.over&&R.passed?L('Ab jitna kam chalayein, utni bachat','اب جتنا کم چلائیں، اتنی بچت'):!R.over?L('Kuch badalne ki zaroorat nahi','کچھ بدلنے کی ضرورت نہیں'):!R.jobs.length?L('Koi kaam baqi nahi bacha','کوئی کام باقی نہیں بچا'):L(`Bas ${R.jobs.length} ${R.jobs.length>1?'kaam':'kaam'} karein`,`بس ${R.jobs.length} کام کریں`);
+  $('bar').innerHTML=`<i style="width:${pc(R.fc)}%;opacity:.45"></i><i style="width:${pc(R.used)}%"></i><b class="lim" style="position:absolute;left:${pc(lim)}%"></b>`+(R.old?'':lab(R.used,L('Ab tak ','اب تک ')+R.used,'bottom:-30px'))+lab(lim,L('Hadd ','حد ')+lim,'top:-36px')+(R.old||Math.abs(pc(R.fc)-pc(R.used))>26?lab(R.fc,(R.old?L('Ausat ','اوسط '):L('Andaza ','اندازہ '))+R.fc,'bottom:-30px'):'');
+  $('jh').textContent=!R.over&&R.passed?L('Ab jitna kam chalayein, utni bachat','اب جتنا کم چلائیں، اتنی بچت'):!R.over?L('Kuch badalne ki zaroorat nahi','کچھ بدلنے کی ضرورت نہیں'):!R.jobs.length?L('Koi kaam baqi nahi bacha','کوئی کام باقی نہیں بچا'):(R.old?L('Agle mahine ','اگلے مہینے '):'')+L(`${R.old?'bas':'Bas'} ${R.jobs.length} kaam karein`,`بس ${R.jobs.length} کام کریں`);
   $('jobs').innerHTML=R.jobs.map(i=>`<div class="job">${ICON[i]}<div><div class="big">${L(`${name(i)} rozana ${hrs(R.plan[i])}`,`${name(i)} روزانہ ${hrs(R.plan[i])}`)}</div><small>${L('Abhi ','ابھی ')+hrs(S.h[i])}</small></div><button data-cant="${i}">${t('cant')}</button></div>`).join('');
   all('[data-cant]').forEach(b=>b.onclick=()=>{S.lock[b.dataset.cant]=true;run()});
   const d=locks();$('reset').hidden=!APPS.some(a=>S.lock[a[0]]&&!d[a[0]]);
   const p=Math.min(R.pf,200),six=6*(bill(p,false)-bill(p,true));
   $('save').hidden=!R.over;
-  $('save').innerHTML=R.ok?`${L('Is mahine bachat','اس مہینے بچت')}<span class="big">${rs(saved())}</span>${L(`${R.fc} ke bajaye ${R.pf} units.`,`${R.fc} کے بجائے ${R.pf} یونٹ۔`)}${S.prot&&!R.passed?' '+L(`Sasta rate bachne se agle 6 mahine mein lagbhag ${rs(six)} aur.`,`سستا ریٹ بچنے سے اگلے 6 مہینے میں تقریباً ${rs(six)} اور۔`):''}<small>${L('Andaza hai, GST ke baghair.','اندازہ ہے، جی ایس ٹی کے بغیر۔')}</small>`
+  $('save').innerHTML=R.ok?`${R.old?L('Ek mahine mein bachat','ایک مہینے میں بچت'):L('Is mahine bachat','اس مہینے بچت')}<span class="big">${rs(saved())}</span>${L(`${R.fc} ke bajaye ${R.pf} units.`,`${R.fc} کے بجائے ${R.pf} یونٹ۔`)}${S.prot&&!R.passed&&!R.old?' '+L(`Sasta rate bachne se agle 6 mahine mein lagbhag ${rs(six)} aur.`,`سستا ریٹ بچنے سے اگلے 6 مہینے میں تقریباً ${rs(six)} اور۔`):''}<small>${L('Andaza hai, GST ke baghair.','اندازہ ہے، جی ایس ٹی کے بغیر۔')}</small>`
    :`<b>${L(`Is se ${R.pf} units tak aa sakte hain, hadd ${R.goal} hai.`,`اس سے ${R.pf} یونٹ تک آ سکتے ہیں، حد ${R.goal} ہے۔`)}</b> ${L('Ghar wale step mein cheezein aur ghante dobara dekh lein.','گھر والے قدم میں چیزیں اور گھنٹے دوبارہ دیکھ لیں۔')}`;
+  $('know').textContent=L(`Gemini ko aap ki reading pata hai: aaj ${S.cur}, pichli ${S.prev}, ${R.total} units.`,`جیمنائی کو آپ کی ریڈنگ پتا ہے: آج ${S.cur}، پچھلی ${S.prev}، ${R.total} یونٹ۔`);
+  $('chips').innerHTML=[L('Mera bill kitna aayega?','میرا بل کتنا آئے گا؟'),L('Sab se zyada bijli kya kha raha hai?','سب سے زیادہ بجلی کیا کھا رہا ہے؟'),L('Mehman aa rahe hain, kya karun?','مہمان آ رہے ہیں، کیا کروں؟')].map(x=>`<button type="button" data-q>${x}</button>`).join('');
+  all('[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;$('askb').click()});
   $('wa').href='https://wa.me/?text='+encodeURIComponent(message());
 }
 const off=h=>S.off.includes((h+24)%24);
@@ -275,19 +281,20 @@ const gemini=b=>api('/api/gemini',b,'off');
 /* Email alert: sirf khatre par, aur ek reading par ek hi baar */
 let busy=false;
 async function alertMail(){
-  if(!S.email||R.err||busy)return;
+  if(!S.email||R.err||R.old||busy)return;
   if(!R.over){$('mm').textContent=t('mon');return}
   const id=[S.email,S.cur,S.prev,S.date].join();if(S.sent===id){$('mm').textContent=t('mok');return}
   busy=true;$('mm').textContent=t('msend');
   try{await api('/api/alert',{to:S.email,lang:S.lang?'ur':'roman',used:R.used,forecast:R.fc,goal:R.goal,cross:iso(R.cross),bill:bill(R.fc),saving:R.ok?saved():0,jobs:R.jobs.map(i=>({id:i,now:Math.round(S.h[i]*60),plan:Math.round(R.plan[i]*60)}))},'mno');S.sent=id;save();$('mm').textContent=t('mok')}catch(x){$('mm').textContent=x.message}
   busy=false}
 $('mail').onsubmit=e=>{e.preventDefault();const v=$('email').value.trim();if(!v||!$('email').checkValidity()||!/\.[a-z]{2,}$/i.test(v)){$('mm').textContent=t('mbad');$('email').focus();return}S.email=v;S.demo=false;S.sent='';$('moff').hidden=false;save();alertMail()};
+fetch('/api/alert').then(r=>r.ok?r.json():{}).then(j=>{$('mail').hidden=!j.ready}).catch(()=>{});
 $('moff').onclick=()=>{S.email=S.sent='';$('email').value='';$('moff').hidden=true;$('mm').textContent='';save()};
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
-$('photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('pmsg').textContent=t('wait');
+$('photo').onchange=$('pick').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('pmsg').textContent=t('wait');
   try{const j=await gemini({mode:'meter',image:await shrink(f)});if(!j.reading)throw Error(t('blur'));S.cur=String(j.reading);S.demo=false;draw();$('pmsg').textContent=L(`Gemini ne ${j.reading} parha. Meter se mila kar dekh lein.`,`جیمنائی نے ${j.reading} پڑھا۔ میٹر سے ملا کر دیکھ لیں۔`)}catch(x){$('pmsg').textContent=x.message}};
 $('askb').onclick=async()=>{const q=$('q').value.trim();if(!q){$('q').focus();return}$('askb').disabled=true;$('ga').textContent=t('wait');
-  try{$('ga').textContent=(await gemini({mode:'ask',lang:S.lang?'ur':'roman',question:q.slice(0,500),context:{used:R.used,daysLeft:R.left,dailyUnits:+R.rate.toFixed(2),forecast:R.fc,limit:R.goal,protectedRate:S.prot,plannedForecast:R.pf,appliances:APPS.filter(a=>S.h[a[0]]).map(a=>({name:a[1][0],watt:a[2],minutesPerDayNow:Math.round(S.h[a[0]]*60),minutesPerDayInPlan:Math.round(R.plan[a[0]]*60)}))}})).text}catch(x){$('ga').textContent=x.message}
+  try{$('ga').textContent=(await gemini({mode:'ask',lang:S.lang?'ur':'roman',question:q.slice(0,500),context:{meterReadingToday:+S.cur,previousReading:+S.prev,previousReadingDate:S.date,todayDate:iso(today()),daysSincePrevious:R.el,unitsSincePrevious:R.total,...(R.old&&{note:'The previous reading is over 30 days old, so forecast is a monthly average'}),dateLimitIsCrossed:R.cross?iso(R.cross):null,estimatedBillRs:Math.round(bill(R.fc)),savingWithPlanRs:R.ok?Math.round(saved()):0,loadSheddingHours:S.off.slice().sort((a,b)=>a-b).map(clock),used:R.used,daysLeft:R.left,dailyUnits:+R.rate.toFixed(2),forecast:R.fc,limit:R.goal,protectedRate:S.prot,plannedForecast:R.pf,appliances:APPS.filter(a=>S.h[a[0]]).map(a=>({name:a[1][0],watt:a[2],minutesPerDayNow:Math.round(S.h[a[0]]*60),minutesPerDayInPlan:Math.round(R.plan[a[0]]*60)}))}})).text}catch(x){$('ga').textContent=x.message}
   $('askb').disabled=false};
 
 const boot=d=>{if(valid(d?.S))S={...fresh(),...d.S};if(calc().err&&S.step===3)S.step=1;draw();if(d?.q)$('q').value=d.q};
