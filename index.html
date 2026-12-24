@@ -39,17 +39,20 @@ button,.btn{min-height:48px;padding:8px 20px;border:2px solid var(--line);border
 .disc{height:12px;margin:12px 0;border-radius:6px;background:repeating-linear-gradient(90deg,#aaa598 0 6px,#ddd8c9 6px 12px);position:relative;overflow:hidden}
 .disc::after{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:#c8201a;animation:spin 5s linear infinite}@keyframes spin{from{left:-10%}to{left:105%}}
 #err{background:#c8201a;color:#fff;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-weight:700;font-size:17px}.meter input.bad{border-color:#c8201a!important;outline:3px solid #c8201a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:14px}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn [aria-pressed=true]{background:#17140c;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:14px 8px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}.days button{padding:4px;min-height:44px;font-size:15px}.days [aria-pressed=true]{background:#17140c;color:#fff}
+.foot{position:sticky;bottom:0;z-index:2;padding:10px max(5vw,16px);background:var(--sun);border-top:2px solid var(--line)}.foot .in{display:flex;flex-wrap:nowrap}.foot .go{flex:1}.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn [aria-pressed=true]{background:#17140c;color:#fff}
 #photo,#pick{position:absolute;width:1px;height:1px;opacity:0}#photo:focus-visible+label,#pick:focus-visible+label{outline:3px solid #c8201a}
 </style>
 <section id="p1" class="sunny"><div class="band"><div class="in two">
- <div><h1 data-t="h1"></h1><p data-t="p1" style="margin-top:12px"></p><div class="row" style="margin-top:20px"><button class="main go" data-go="2" data-t="next"></button><button id="clear" data-t="clear"></button></div></div>
+ <div><h1 data-t="h1"></h1><p data-t="p1" style="margin-top:12px"></p><div class="row" style="margin-top:16px"><button id="demo" data-t="try"></button><button id="clear" data-t="clear"></button></div></div>
  <div class="meter"><p id="err" role="alert" hidden></p><label for="cur" data-t="cur"></label><input id="cur" inputmode="numeric" autocomplete="off"><div class="disc"></div>
   <div class="row"><input id="photo" type="file" accept="image/*" capture="environment"><label for="photo" class="btn main" data-t="photo"></label><input id="pick" type="file" accept="image/*"><label for="pick" class="btn" data-t="pick"></label></div><small id="pmsg" role="status"></small>
   <div class="grid"><div><label for="prev" data-t="prev"></label><input id="prev" inputmode="numeric"></div><div><label for="date" data-t="date"></label><input id="date" type="date"></div></div>
+  <div class="q" data-t="ago"></div><div class="days" id="days"></div><small id="when0" role="status" style="margin-bottom:14px;font-weight:700"></small>
   <div class="q" data-t="protq"></div><div class="yn" style="margin-bottom:12px"><button id="py" data-t="yes"></button><button id="pn" data-t="no"></button></div>
   <label for="kw" data-t="kw"></label><select id="kw"></select></div>
-</div></div></section>
+</div></div><div class="foot"><div class="in"><button class="main go" data-go="2" data-t="next"></button></div></div></section>
 
 <style>
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin:20px 0}
@@ -60,7 +63,7 @@ button,.btn{min-height:48px;padding:8px 20px;border:2px solid var(--line);border
 .hr{display:flex;align-items:center;justify-content:space-between;padding:0 6px 8px;min-height:56px;font-size:14px;line-height:1.3;font-weight:500;text-align:center}[lang=ur] .hr{line-height:1.9}.hr button{width:44px;padding:0;min-height:44px;font-size:22px;background:#fff;color:#17140c;border-color:#17140c;flex:none}
 @media(max-width:420px){.tiles{grid-template-columns:1fr 1fr}}
 </style>
-<section id="p2" hidden><div class="band"><div class="in"><h1 data-t="h2"></h1><p data-t="p2" style="margin-top:8px"></p><div class="tiles" id="tiles"></div><div class="row"><button class="main go" data-go="3" data-t="see"></button><button data-go="1" data-t="back"></button></div></div></div></section>
+<section id="p2" hidden><div class="band"><div class="in"><h1 data-t="h2"></h1><p data-t="p2" style="margin-top:8px"></p><div class="tiles" id="tiles"></div></div></div><div class="foot"><div class="in row"><button data-go="1" data-t="back"></button><button class="main go" data-go="3" data-t="see"></button></div></div></section>
 
 <style>
 #ans{color:#fff;background:#0b6b3a}#ans.y{background:#ffb700;color:#17140c}#ans.r{background:#b81b16}
@@ -121,7 +124,7 @@ const APPS=[
 const ICON=Object.fromEntries(APPS.map(a=>[a[0],`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[8]}"/></svg>`]));
 /* ---- Zaban: [Roman Urdu, Urdu] ---- */
 const T={
-s1:['Meter','میٹر'],s2:['Ghar','گھر'],s3:['Jawab','جواب'],next:['Aagay','آگے'],back:['Peechay','پیچھے'],clear:['Khali karo','خالی کریں'],see:['Jawab dekho','جواب دیکھیں'],yes:['Haan','ہاں'],no:['Nahi','نہیں'],
+s1:['1. Meter','1. میٹر'],s2:['2. Ghar','2. گھر'],s3:['3. Jawab','3. جواب'],try:['Namoona dekho','نمونہ دیکھیں'],ago:['Ya bas batayein, bill ki reading kitne din pehle hui?','یا بس بتائیں، بل کی ریڈنگ کتنے دن پہلے ہوئی؟'],next:['Aagay','آگے'],back:['Peechay','پیچھے'],clear:['Khali karo','خالی کریں'],see:['Jawab dekho','جواب دیکھیں'],yes:['Haan','ہاں'],no:['Nahi','نہیں'],
 h1:['Apne meter ka number likhein','اپنے میٹر کا نمبر لکھیں'],p1:['Bill anay se pehle pata chalega ke 200 units paar honge ya nahi, aur kaise bachna hai.','بل آنے سے پہلے پتا چلے گا کہ 200 یونٹ پار ہوں گے یا نہیں، اور کیسے بچنا ہے۔'],
 cur:['Aaj meter par kya likha hai?','آج میٹر پر کیا لکھا ہے؟'],photo:['Photo khencho','تصویر کھینچیں'],pick:['Gallery se chuno','گیلری سے چنیں'],prev:['Pichle bill ki reading','پچھلے بل کی ریڈنگ'],date:['Us reading ki tareekh','اس ریڈنگ کی تاریخ'],protq:['Bill par "Protected" likha hai?','بل پر "Protected" لکھا ہے؟'],kw:['Sanctioned load (bill par likha hai)','منظور شدہ لوڈ (بل پر لکھا ہے)'],
 demo:['Ye namoona ghar hai. Apna number likhein.','یہ نمونہ گھر ہے۔ اپنا نمبر لکھیں۔'],mine:['Aap ka data sirf isi phone par rehta hai.','آپ کا ڈیٹا صرف اسی فون پر رہتا ہے۔'],
@@ -247,7 +250,12 @@ function tiles(){
   all('[data-h]').forEach(b=>b.onclick=()=>{const i=b.dataset.h;S.h[i]=Math.min(24,Math.max(Math.abs(b.dataset.d),S.h[i]+ +b.dataset.d));re(`[data-h=${i}][data-d="${b.dataset.d}"]`)});
 }
 function fault(on){$('err').hidden=!on;$('err').textContent=on?t(R.err):'';for(const i of['cur','prev','date'])$(i).classList.toggle('bad',on&&R.at===i)}
-function run(){R=calc();fault(!!R.err&&!!(S.cur&&S.prev&&S.date));light();answer();chart();save()}
+function dateUI(){
+  const [y,m,d]=(S.date||'').split('-').map(Number),n=y?Math.round((today()-new Date(y,m-1,d))/864e5):null;
+  $('when0').textContent=n==null?'':n<0?t('e3'):L(`${nice(new Date(y,m-1,d))}, yani ${n} din pehle`,`${nice(new Date(y,m-1,d))}، یعنی ${n} دن پہلے`);
+  all('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
+}
+function run(){R=calc();dateUI();fault(!!R.err&&!!(S.cur&&S.prev&&S.date));light();answer();chart();save()}
 function go(n){if(n===3&&R.err){n=1;S.step=1;show();fault(true);$('err').scrollIntoView({block:'center'});return}S.step=n;show();scrollTo(0,0);save();if(n===3)alertMail()}
 function show(){for(const n of[1,2,3])$('p'+n).hidden=n!==S.step;all('.steps button').forEach(b=>+b.dataset.go===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));chart()}
 function draw(){ /* zaban ya data badalne par poora page dobara */
@@ -255,6 +263,8 @@ function draw(){ /* zaban ya data badalne par poora page dobara */
   all('[data-t]').forEach(x=>x.textContent=t(x.dataset.t));$('q').setAttribute('aria-label',t('ask'));$('lang').textContent=S.lang?'Roman Urdu':'اردو';$('lang').lang=S.lang?'en':'ur';
   $('pmsg').textContent=t(S.demo?'demo':'mine');
   for(const i of['cur','prev','date'])$(i).value=S[i];$('kw').value=S.kw;$('email').value=S.email;$('moff').hidden=!S.email;$('py').setAttribute('aria-pressed',S.prot);$('pn').setAttribute('aria-pressed',!S.prot);
+  $('days').innerHTML=[10,15,20,25].map(n=>`<button type="button" data-n="${n}">${L(n+' din',n+' دن')}</button>`).join('');
+  all('#days button').forEach(b=>b.onclick=()=>{S.date=iso(add(today(),-b.dataset.n));$('date').value=S.date;S.demo=false;$('pmsg').textContent=t('mine');run()});
   tiles();run();show();
 }
 $('kw').innerHTML=[1,2,3,4,5,7,10].map(k=>`<option value="${k}">${k} kW</option>`).join('');
@@ -266,6 +276,7 @@ for(const i of['cur','prev','date'])$(i).oninput=e=>{S[i]=i==='date'?e.target.va
 $('kw').onchange=e=>{S.kw=+e.target.value;run()};$('py').onclick=()=>{S.prot=true;draw()};$('pn').onclick=()=>{S.prot=false;draw()};$('u').oninput=tryU;
 $('lang').onclick=()=>{S.lang=1-S.lang;$('saymsg').textContent='';$('ga').textContent='';$('mm').textContent='';draw()};
 $('reset').onclick=()=>{S.lock=locks();run()};
+$('demo').onclick=()=>{S={...fresh(),lang:S.lang,email:S.email};draw();go(3)};
 $('clear').onclick=()=>{S={...fresh(),cur:'',prev:'',date:'',off:[],demo:false,lang:S.lang};draw();$('cur').focus()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),2500)}catch(e){$('saymsg').textContent=message()}};
 /* Suno: phone ki apni Urdu awaz. Awaz hamesha Urdu script wale jumlay parhti hai */
