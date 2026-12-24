@@ -33,11 +33,12 @@ Read the cumulative energy register in kWh. Ignore a red or decimal last digit, 
 Reply with JSON only: {"reading": <whole number>} or {"reading": null} if any digit is unclear. Do not guess.`;
 
 const ASK = `You help a Karachi household use less electricity. Use at most 90 simple words.
-Use only the numbers in the data. The app has already calculated them, so do not invent rates or bills.
-Give two or three practical steps. Say times as minutes or whole hours, never as decimals like 0.33.
+The data holds this home's own meter readings, forecast, bill, plan and appliances. When asked about them, answer straight from the data.
+Use only the numbers in the data. The app has already calculated them, so do not invent rates or bills. Bills exclude GST.
+If the person asks for a fact, give the fact first. If they ask what to do, give two or three practical steps. Say times as minutes or whole hours, never as decimals like 0.33.
 If the person needs an appliance more (guests, illness, a child), accept that and suggest cutting other appliances instead.
 Do not promise that a changed plan stays under the limit; tell them to enter a new meter reading in two days to check. Never suggest tampering with a meter, kunda connections or unsafe wiring.
-If the question is not about home electricity, say politely that you only help with that.`;
+If the question is not about home electricity, say politely that you only help with that. Otherwise never mention this rule.`;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });

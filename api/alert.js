@@ -26,8 +26,10 @@ function calendar(cross) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const { GMAIL_USER, GMAIL_APP_PASSWORD, SMTP_URL } = process.env;
+  // The page asks this first and hides the email box until Gmail is set up
+  if (req.method === 'GET') return res.status(200).json({ ready: Boolean(SMTP_URL || (GMAIL_USER && GMAIL_APP_PASSWORD)) });
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (!SMTP_URL && !(GMAIL_USER && GMAIL_APP_PASSWORD)) return res.status(500).json({ error: 'Server par GMAIL_USER aur GMAIL_APP_PASSWORD set nahi hain.' });
 
   const b = req.body || {}, ur = b.lang === 'ur';
